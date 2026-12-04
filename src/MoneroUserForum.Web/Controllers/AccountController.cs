@@ -8,6 +8,7 @@ using Microsoft.Extensions.Options;
 using MoneroUserForum.Data;
 using MoneroUserForum.Data.Identity;
 using MoneroUserForum.Services.Email;
+using MoneroUserForum.Services.Pgp;
 using MoneroUserForum.Services.Reputation;
 using MoneroUserForum.Web.Models.Account;
 using MoneroUserForum.Web.Support;
@@ -450,6 +451,58 @@ public class AccountController : Controller
 
         // Always show the same message (don't reveal whether an account/email exists).
         this.ViewBag.Sent = true;
+        return this.View(model);
+    }
+
+    // ---- Recovery with a verified PGP key (accounts without an email) ------
+
+    [HttpGet("recover-pgp")]
+    public IActionResult RecoverPgp() => this.View(new ForgotPasswordViewModel());
+
+    [HttpPost("recover-pgp")]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> RecoverPgp(ForgotPasswordViewModel model)
+    {
+        if (!this.ModelState.IsValid)
+        {
+            return this.View(model);
+        }
+
+        // Each request makes a new reset token, so they are capped: three per account and five
+        // per visitor every hour, thirty an hour for the whole site.
+        var guard = this.HttpContext.RequestServices.GetRequiredService<MoneroUserForum.Web.Support.SignupGuard>();
+        var name = model.Username.Trim().ToLowerInvariant();
+        if (!guard.TryCount("pgp-recover|" + name, 3)
+            || !guard.TryCount("pgp-recover", 30, MoneroUserForum.Web.Support.SignupGuard.VisitorKey(this.HttpContext), 5))
+        {
+            this.ModelState.AddModelError(string.Empty, "Too many attempts. Please wait an hour and try again.");
+            return this.View(model);
+        }
+
+        var user = await this.users.FindByNameAsync(name);
+        if (!PgpRecovery.CanRecover(user))
+        {
+            this.ModelState.AddModelError(string.Empty, "That account has no verified PGP key, so it can't be recovered this way. Contact an admin.");
+            return this.View(model);
+        }
+
+        var token = await this.users.GeneratePasswordResetTokenAsync(user!);
+        var encoded = WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(token));
+
+        // Built from the configured site URL, never the request's Host header.
+        var emailOptions = this.HttpContext.RequestServices.GetRequiredService<IOptions<EmailOptions>>().Value;
+        var link = $"{SiteLinks.BaseUrl(this.Request, emailOptions)}/account/reset-password"
+            + $"?userId={user!.Id}&token={Uri.EscapeDataString(encoded)}";
+
+        var armored = PgpRecovery.EncryptLetter(user, link);
+        if (armored is null)
+        {
+            this.ModelState.AddModelError(string.Empty, "The PGP key on that account can't receive encrypted messages. Contact an admin.");
+            return this.View(model);
+        }
+
+        this.ViewBag.Encrypted = armored;
+        this.ViewBag.Fingerprint = PgpTools.FormatFingerprint(user.PgpFingerprint);
         return this.View(model);
     }
 

@@ -441,6 +441,32 @@ public class ThreadController : Controller
             return this.View(model);
         }
 
+        // Same thread submitted again within seconds (double click, resent form): don't create a
+        // second one, just take the member to the first.
+        var claimKey = DoublePostGuard.Key(this.CurrentUserId()!.Value, "thread|" + model.Title.Trim().ToLowerInvariant(), model.Body);
+        if (!DoublePostGuard.TryClaim(claimKey, DateTime.UtcNow))
+        {
+            var me = this.CurrentUserId()!.Value;
+            var title = model.Title.Trim();
+            for (var i = 0; i < 10; i++)
+            {
+                var since = DateTime.UtcNow - DoublePostGuard.Window;
+                var first = await this.db.ForumThreads.AsNoTracking()
+                    .Where(t => t.AuthorId == me && t.Title == title && t.CreatedAtUtc >= since)
+                    .OrderByDescending(t => t.Id)
+                    .Select(t => t.Slug)
+                    .FirstOrDefaultAsync();
+                if (first is not null)
+                {
+                    return this.RedirectToAction(nameof(this.View), new { slug = first });
+                }
+
+                await Task.Delay(300);
+            }
+
+            return this.RedirectToAction("Index", "Home");
+        }
+
         if (!this.TryCountPosting("thread", PostingLimits.ThreadsPerHour, PostingLimits.UnapprovedThreadsPerHour))
         {
             this.ModelState.AddModelError(string.Empty, PostingLimits.SlowDownMessage);
@@ -557,6 +583,32 @@ public class ThreadController : Controller
             && !await this.db.Posts.AnyAsync(p => p.Id == replyTo && p.ThreadId == thread.Id))
         {
             model.ReplyToPostId = null;
+        }
+
+        // Same reply submitted again within seconds (double click, resent form): don't save it
+        // twice, just show the member the first one.
+        if (!DoublePostGuard.TryClaim(DoublePostGuard.Key(authorId, "reply|" + thread.Id, model.Body), now))
+        {
+            var body = model.Body.Trim();
+            for (var i = 0; i < 10; i++)
+            {
+                var since = DateTime.UtcNow - DoublePostGuard.Window;
+                var firstId = await this.db.Posts.AsNoTracking()
+                    .Where(p => p.ThreadId == thread.Id && p.AuthorId == authorId && p.CreatedAtUtc >= since && p.Body == body)
+                    .OrderByDescending(p => p.Id)
+                    .Select(p => (int?)p.Id)
+                    .FirstOrDefaultAsync();
+                if (firstId is int id)
+                {
+                    var page = Math.Max(1, (int)Math.Ceiling(
+                        await this.db.Posts.CountAsync(p => p.ThreadId == thread.Id && p.Id <= id) / (double)PageSize));
+                    return this.Redirect($"/thread/{thread.Slug}?page={page}#post-{id}");
+                }
+
+                await Task.Delay(300);
+            }
+
+            return this.RedirectToAction(nameof(this.View), new { slug = thread.Slug });
         }
 
         var post = new Post

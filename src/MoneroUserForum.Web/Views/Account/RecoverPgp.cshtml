@@ -1,0 +1,24 @@
+@model MoneroUserForum.Web.Models.Account.ForgotPasswordViewModel
+@{ ViewData["Title"] = "Recover with PGP"; }
+<div class="panel form-narrow" style="margin: 30px auto 0;">
+    <h1>Recover with PGP</h1>
+    @if (ViewBag.Encrypted is string encrypted)
+    {
+        <p>This message is encrypted to the verified PGP key on <b>@Model.Username</b> (fingerprint <code>@ViewBag.Fingerprint</code>). Decrypt it with your private key and open the link inside to choose a new password.</p>
+        <textarea readonly rows="14" style="width:100%;font-family:monospace;font-size:12px;">@encrypted</textarea>
+        <p class="muted" style="margin-top:10px;">Only the holder of that key can read it. The link stops working once your password is changed.</p>
+    }
+    else
+    {
+        <p class="muted">Lost your password but still have the PGP key you verified on your profile? Enter your username. We'll show a password-reset link encrypted to that key.</p>
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <form asp-action="RecoverPgp" method="post">
+            <div class="form-group">
+                <label asp-for="Username"></label>
+                <input asp-for="Username" autofocus />
+                <span asp-validation-for="Username" class="text-danger"></span>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Get encrypted reset link</button>
+        </form>
+    }
+</div>
