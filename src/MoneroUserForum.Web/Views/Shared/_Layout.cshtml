@@ -24,7 +24,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@fullTitle</title>
-    <meta name="description" content="@metaDesc" />
+    <meta name="description" content="@MetaClamp(metaDesc)" />
     <link rel="canonical" href="@canonical" />
     <meta name="robots" content="@(privateArea ? "noindex,nofollow" : "index,follow")" />
     <meta name="theme-color" content="#07080b" />
@@ -143,3 +143,31 @@
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>
+
+@functions {
+    // Search engines cut descriptions at about 160 characters. Clamp here so the cut lands on a
+    // sentence end when there is one, otherwise on a word, never mid-word.
+    static string MetaClamp(string? s)
+    {
+        s = (s ?? string.Empty).Trim();
+        if (s.Length <= 160)
+        {
+            return s;
+        }
+
+        var cut = s.Substring(0, 159);
+        var stop = cut.LastIndexOf(". ", StringComparison.Ordinal);
+        if (stop >= 100)
+        {
+            return cut.Substring(0, stop + 1);
+        }
+
+        var space = cut.LastIndexOf(' ');
+        if (space > 0)
+        {
+            cut = cut.Substring(0, space);
+        }
+
+        return cut.TrimEnd(' ', ',', ';', ':', '-', '\u2014', '(') + "\u2026";
+    }
+}
