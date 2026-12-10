@@ -337,17 +337,17 @@ a[href^="/profile/"]:hover { color: var(--mono-orange); }
 .site-footer .inner { max-width: var(--wrap); margin: 0 auto; padding: 20px 24px; display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
 
 /* ---- Sponsor slot ---- */
-.sponsor-slot { border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; margin: 0 0 16px; background: var(--bg-2); }
-.sponsor-slot .label { font-size: 12px; color: var(--fg-dim); }
-.sponsor-slot .label a { color: var(--fg-muted); }
-.sponsor-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 10px; }
-@media (max-width: 760px) { .sponsor-grid { grid-template-columns: repeat(2, 1fr); } }
+.backer-slot { border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; margin: 0 0 16px; background: var(--bg-2); }
+.backer-slot .label { font-size: 12px; color: var(--fg-dim); }
+.backer-slot .label a { color: var(--fg-muted); }
+.backer-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 10px; }
+@media (max-width: 760px) { .backer-grid { grid-template-columns: repeat(2, 1fr); } }
 
 /* Thread page: content + right sponsor sidebar */
 .thread-layout { display: flex; gap: 16px; align-items: flex-start; }
 .thread-main { flex: 1 1 auto; min-width: 0; }
 .thread-side { flex: 0 0 290px; }
-.sponsor-side .sponsor-card { margin-bottom: 8px; }
+.backer-side .backer-card { margin-bottom: 8px; }
 @media (max-width: 1100px) { .thread-side { flex-basis: 250px; } }
 @media (max-width: 860px) { .thread-layout { flex-direction: column; } .thread-side { flex: none; width: 100%; } }
 /* Wide screens: the sponsor sidebar stays in view while the page scrolls (CSS only). If it is
@@ -355,11 +355,11 @@ a[href^="/profile/"]:hover { color: var(--mono-orange); }
 @media (min-width: 861px) {
   .thread-side { position: sticky; top: calc(var(--header-h, 64px) + 14px); align-self: flex-start; max-height: calc(100vh - var(--header-h, 64px) - 28px); overflow-y: auto; scrollbar-width: thin; }
 }
-.sponsor-card { display: flex; flex-direction: column; gap: 4px; padding: 11px 13px; border: 1px solid var(--border); border-radius: 4px; background: var(--bg-2); transition: border-color .12s; }
-.sponsor-card:hover { border-color: rgba(255,102,0,.6); text-decoration: none; }
-.sponsor-name { font-weight: 800; color: var(--mono-orange-2); }
-.sponsor-rating { font-size: 12px; color: var(--fg-dim); font-weight: 600; margin-left: 4px; }
-.sponsor-desc { font-size: 12.5px; color: var(--fg-muted); line-height: 1.45; }
+.backer-card { display: flex; flex-direction: column; gap: 4px; padding: 11px 13px; border: 1px solid var(--border); border-radius: 4px; background: var(--bg-2); transition: border-color .12s; }
+.backer-card:hover { border-color: rgba(255,102,0,.6); text-decoration: none; }
+.backer-name { font-weight: 800; color: var(--mono-orange-2); }
+.backer-rating { font-size: 12px; color: var(--fg-dim); font-weight: 600; margin-left: 4px; }
+.backer-desc { font-size: 12.5px; color: var(--fg-muted); line-height: 1.45; }
 
 /* Post author left column (monero.forum-style layout) */
 .post-inner { display: flex; }

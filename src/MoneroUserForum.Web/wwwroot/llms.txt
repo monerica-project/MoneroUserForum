@@ -1,15 +1,43 @@
 # Monero User Forum
 
-> A community forum for discussing Monero (XMR): privacy, wallets, mining, nodes, merchants, and the broader Monero ecosystem. Part of the Monerica network. Private messages between members are end-to-end encrypted.
+> A privacy-first discussion forum for Monero (XMR) users: price talk, technical help with wallets and nodes, exchanges, businesses and general Monero chat. No email is required to join, the site works over Tor, and it does not log IP addresses. Part of the Monerica Network.
+
+Monero User Forum (monerouserforum.com) is an independent community forum. Anyone can read public threads without an account. New members sign up with a username and password only; accounts are approved by hand to keep spam out, and members build a reputation over time. Members can start threads, reply, thank helpful posts, use a live chatroom and send private messages. Private messages are PGP only: every message must be encrypted to the recipient's verified public key. Thread URLs have the form `/thread/<slug>`; category pages have the form `/thread/category/<name>`.
 
 ## Main pages
-- [Home / recent discussions](https://monerouserforum.com/)
-- [About](https://monerouserforum.com/about)
-- [Contact](https://monerouserforum.com/contact)
-- [Register an account](https://monerouserforum.com/account/register)
-- [Sponsors](https://monerouserforum.com/sponsors)
 
-## About this site
-- Topic focus: Monero (XMR), a privacy-preserving cryptocurrency
-- Part of the Monerica network: https://monerica.com
-- Open source: https://code.monerica.com/monerica-project/monerouserforum
+- [Home: latest discussions](https://monerouserforum.com/): the newest and most active threads across all categories.
+- [All categories](https://monerouserforum.com/thread/categories): overview of the discussion categories.
+- [Search](https://monerouserforum.com/search): search public thread titles and post text.
+- [Forum statistics](https://monerouserforum.com/stats): total members, the newest member and the top 25 contributors.
+
+## Categories
+
+- [Price Talk](https://monerouserforum.com/thread/category/pricetalk): markets, trading and where Monero is headed.
+- [Technical Help](https://monerouserforum.com/thread/category/technicalhelp): wallets, nodes and troubleshooting.
+- [General Discussion](https://monerouserforum.com/thread/category/generaldiscussion): everything else about Monero.
+- [Announcements](https://monerouserforum.com/thread/category/announcements): announcements from the forum.
+- [Exchange Talk](https://monerouserforum.com/thread/category/exchangetalk): talk about exchanges and swapping XMR.
+- [Business Discussion](https://monerouserforum.com/thread/category/businessdiscussion): Monero and business.
+- [Promotional](https://monerouserforum.com/thread/category/promotional): members' own Monero projects and services.
+- [Culture](https://monerouserforum.com/thread/category/culture): memes, art, history and Monero community culture.
+
+## Membership and privacy
+
+- [Register an account](https://monerouserforum.com/account/register): sign up with a username and password, no email needed.
+- [PGP private messages](https://monerouserforum.com/messages/encryption): why private messages must be PGP encrypted and which PGP apps to use.
+- [About](https://monerouserforum.com/about): the forum's mission, privacy and logging approach.
+- [Terms of Use](https://monerouserforum.com/terms): eligibility (18+), acceptable use, user content and disclaimers.
+- [Contact](https://monerouserforum.com/contact): send a message to the forum staff.
+
+## Network
+
+- [Sponsors](https://monerouserforum.com/sponsors): projects that sponsor the forum, and how to buy a placement through Monerica.
+- [Monerica Network](https://monerouserforum.com/network): the family of independent Monero sites this forum belongs to.
+- [Monerica](https://monerica.com): directory of businesses and services that accept Monero.
+- [MoneroPriceNow](https://moneropricenow.com): live Monero price with real buy and sell quotes from exchanges.
+- [Source code](https://code.monerica.com/monerica-project/monerouserforum): the forum is open source.
+
+## Optional
+
+- [Sitemap](https://monerouserforum.com/sitemap.xml): every public category and thread URL, with last-post dates.

@@ -330,6 +330,33 @@ public class AdminController : Controller
             user.ApprovedAtUtc ??= DateTime.UtcNow; // starts the clock on time-gated perks; keep the original on re-approve
             user.UpdatedAtUtc = DateTime.UtcNow;
             await this.users.UpdateAsync(user); // claims refresh on their next request (no sign-out)
+
+            // Replies written while pending didn't bump their threads (they were hidden). Now that
+            // they're visible, move each of those threads to its real latest visible post time so the
+            // "recent" lists show them.
+            var threadIds = await this.db.Posts
+                .Where(p => p.AuthorId == id && !p.IsDeleted)
+                .Select(p => p.ThreadId)
+                .Distinct()
+                .ToListAsync();
+            if (threadIds.Count > 0)
+            {
+                var threads = await this.db.ForumThreads.Where(t => threadIds.Contains(t.Id)).ToListAsync();
+                foreach (var thread in threads)
+                {
+                    var newest = await this.db.Posts
+                        .Where(p => p.ThreadId == thread.Id && !p.IsDeleted && p.Author!.IsApproved && !p.Author!.IsDeleted)
+                        .MaxAsync(p => (DateTime?)p.CreatedAtUtc);
+                    if (newest.HasValue && newest.Value > thread.LastPostAtUtc)
+                    {
+                        thread.LastPostAtUtc = newest.Value;
+                        thread.UpdatedAtUtc = newest.Value;
+                    }
+                }
+
+                await this.db.SaveChangesAsync();
+            }
+
             this.TempData["Message"] = $"Approved {user.DisplayName}.";
         }
 

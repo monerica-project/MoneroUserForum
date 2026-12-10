@@ -6,7 +6,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="HtmlSanitizer" Version="11.0.74" />
+    <PackageReference Include="HtmlSanitizer" Version="11.0.75" />
     <PackageReference Include="Markdig" Version="1.6.0" />
     <PackageReference Include="QRCoder" Version="1.9.0" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="11.0.0">

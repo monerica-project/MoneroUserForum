@@ -17,20 +17,20 @@
 {
     <div class="panel">
         <h2 class="panel-title">Current sponsors</h2>
-        <div class="sponsor-grid" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr));">
+        <div class="backer-grid" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr));">
             @foreach (var s in Model)
             {
-                <a class="sponsor-card" href="@(SafeHttpUrl(s.Link) ?? "#")" target="_blank" rel="nofollow sponsored noopener">
-                    <span class="sponsor-name">
+                <a class="backer-card" href="@(SafeHttpUrl(s.Link) ?? "#")" target="_blank" rel="nofollow sponsored noopener">
+                    <span class="backer-name">
                         @s.Name
                         @if (s.ReviewRating is double r && s.ReviewCount > 0)
                         {
-                            <span class="sponsor-rating">★ @r.ToString("0.0")</span>
+                            <span class="backer-rating">★ @r.ToString("0.0")</span>
                         }
                     </span>
                     @if (!string.IsNullOrWhiteSpace(s.Description))
                     {
-                        <span class="sponsor-desc">@s.Description</span>
+                        <span class="backer-desc">@s.Description</span>
                     }
                 </a>
             }
